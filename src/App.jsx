@@ -13,11 +13,13 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+
   const handleSubmit = async () => {
     setLoading(true);
     setError('')
     try {
-      const response = await axios.post("http://localhost:8080/api/email/generate",
+      const response = await axios.post(`${API_BASE_URL}/api/email/generate`,
         {
           emailContent,
           tone
